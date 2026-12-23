@@ -1,5 +1,7 @@
 # Sankalp OS
 
+[Live demo on Vercel](https://sankalp-os.vercel.app/)
+
 Sankalp OS is a local, single-profile PWA. Its main navigation contains Today, Habits, Money and Food. The gear opens Settings. It has no remote data service. The app serves its own fonts, artwork and JavaScript.
 
 ## Updating an existing installation
