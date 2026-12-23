@@ -28,8 +28,8 @@ The most important challenge was simplifying the daily experience while keeping 
 
 ## Links
 
-- Live demo: add the deployed URL here
-- Public repository: add the public repository URL here
+- Live demo: https://akshay-singh-bhadouria.github.io/sankalp-os/
+- Public repository: https://github.com/akshay-singh-bhadouria/sankalp-os
 
 ## Run locally
 

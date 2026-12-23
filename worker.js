@@ -1,9 +1,8 @@
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches
-      .open(cacheName)
-      .then((cache) => cache.addAll(assets.map((path) => new Request(path, { cache: 'reload' })))),
-  )
+  const root = new URL('.', self.registration.scope)
+  event.waitUntil(caches.open(cacheName).then((cache) =>
+    cache.addAll(assets.map((path) => new Request(new URL(path, root), { cache: 'reload' }))),
+  ))
 })
 self.addEventListener('activate', (event) => {
   event.waitUntil(
@@ -18,9 +17,11 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url)
   if (event.request.method !== 'GET' || url.origin !== self.location.origin) return
-  const path = event.request.mode === 'navigate' ? '/index.html' : url.pathname
-  if (!assets.includes(path)) return
-  event.respondWith(
-    caches.open(cacheName).then(async (cache) => (await cache.match(path)) || fetch(event.request)),
-  )
+  const root = new URL('.', self.registration.scope)
+  const target = event.request.mode === 'navigate' ? new URL('index.html', root) : url
+  const relative = target.pathname.slice(root.pathname.length)
+  if (!assets.includes(relative)) return
+  event.respondWith(caches.open(cacheName).then(async (cache) =>
+    (await cache.match(target)) || fetch(event.request),
+  ))
 })

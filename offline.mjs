@@ -11,7 +11,7 @@ const digest = createHash('sha256')
 for (const path of paths) digest.update(path).update(readFileSync(path))
 const worker = readFileSync('worker.js', 'utf8')
 const version = digest.update(worker).digest('hex').slice(0, 20)
-const assets = paths.map((path) => path.slice(4))
+const assets = paths.map((path) => path.slice(5))
 writeFileSync(
   'dist/sw.js',
   'const cacheName="sankalp-' + version + '", assets=' + JSON.stringify(assets) + ';\n' + worker,

@@ -21,8 +21,9 @@ import { Settings } from './Settings'
 import { type Data, iso, initial, sections } from './model'
 import { type Form, type Api, Context, Dialog, Icon } from './ui'
 import { read, save, open, type Secret } from './storage'
+const appBase = import.meta.env.BASE_URL
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/sw.js').catch(() => {
+  navigator.serviceWorker.register(appBase + 'sw.js').catch(() => {
     document.documentElement.dataset.offline = 'failed'
     window.dispatchEvent(new Event('offlineFailed'))
   })
@@ -91,7 +92,7 @@ const hi: Record<string, string> = {
 function Brand() {
   return (
     <div className="brand">
-      <img src="/mark.svg" alt="" />
+      <img src={appBase + 'mark.svg'} alt="" />
       <span>
         Sankalp <em>OS</em>
       </span>
